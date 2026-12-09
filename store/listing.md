@@ -1,9 +1,9 @@
-# Ferrata – popis pro Connect IQ Store
+# Ferrata – Connect IQ Store listing
 
-## Název
+## Title
 Ferrata
 
-## Popis (CZ)
+## Description (CS)
 Aktivita pro via ferraty. Záznam celého dne – ferrata, přesun pěšky, další ferrata nebo úsek – s automatickým rozdělením na úseky (laps).
 
 - Databáze českých ferrat s obtížností (A–F, volitelně Hüsler K1–K6), nabídne nejbližší ferratu podle GPS
@@ -30,5 +30,5 @@ Free. If you like it, buy me a coffee: https://buymeacoffee.com/rutovak
 
 Ferrata data © OpenStreetMap contributors, ODbL (openstreetmap.org/copyright).
 
-## Monetizace
-Payment required: NO (dar nemění funkce appky)
+## Monetization
+Monetization: Ask for Tips (donations do not unlock any features)

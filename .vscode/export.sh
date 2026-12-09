@@ -1,5 +1,5 @@
 #!/bin/bash
-# Export .iq balíčku pro Connect IQ Store (všechna zařízení z manifestu)
+# Export the .iq package for the Connect IQ Store (all devices from the manifest)
 cd "$(dirname "$0")/.."
 LOG=bin/export.log
 CIQ="$HOME/Library/Application Support/Garmin/ConnectIQ"

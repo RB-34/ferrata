@@ -47,6 +47,7 @@
             <iq:uses-permission id="FitContributor"/>
         </iq:permissions>
         <iq:languages>
+            <iq:language>eng</iq:language>
             <iq:language>ces</iq:language>
         </iq:languages>
         <iq:barrels/>

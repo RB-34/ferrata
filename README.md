@@ -1,28 +1,35 @@
-# Ferrata – Garmin Connect IQ app pro via ferraty
+# Ferrata – via ferrata activity for Garmin watches
 
-Aktivita pro Garmin hodinky: záznam celého dne na ferratách – ferrata, přesun pěšky, další ferrata – s automatickým rozdělením na úseky.
+A Connect IQ watch app for via ferratas. It records a whole day – ferrata, hike, another ferrata – and splits it into sections (laps) automatically.
 
-![Záznam](store/ferrata_zaznam.png) ![Výběr ferraty](store/ferrata_vyber.png) ![Bezpečnost](store/ferrata_bezpecnost.png)
+![Recording](store/ferrata_zaznam.png) ![Ferrata picker](store/ferrata_vyber.png) ![Safety](store/ferrata_bezpecnost.png)
 
-## Co umí
-- databáze českých ferrat s obtížností (A–F, volitelně Hüsler K1–K6), nabídne nejbližší podle GPS
-- výška, stoupání, vertikální rychlost, tep
-- přehled úseků dne a souhrn (čas na ferratách vs. přesuny, nejtěžší obtížnost)
-- bezpečnost: odpočet do západu slunce, upozornění na pokles tlaku, 112 a Horská služba
-- typ aktivity Horolezectví / Lezení (podržet MENU) – určuje, jak se aktivita zobrazí ve Stravě
-- layout se přizpůsobí velikosti a tvaru displeje
+## Features
+- Czech via ferrata database with grades (A–F, or Hüsler K1–K6), suggests the nearest one via GPS
+- Altitude, ascent, vertical speed, heart rate
+- Day overview and summary (time on ferratas vs. transfers, hardest grade)
+- Safety page: sunset countdown, pressure drop alert, emergency numbers
+- Activity type Mountaineering or Rock climbing (hold MENU) – controls how the activity shows up on Strava
+- Layout scales to any screen size and shape
+- English and Czech UI
 
-## Instalace
-Ze [Connect IQ Store](https://apps.garmin.com/apps/be12f6ac-9db6-4922-88cc-54b1354dfb9d) přes Connect IQ appku v mobilu.
+## Install
+From the [Connect IQ Store](https://apps.garmin.com/apps/be12f6ac-9db6-4922-88cc-54b1354dfb9d) via the Connect IQ mobile app.
 
 ## Build
-- Connect IQ SDK 9.x + VS Code rozšíření Monkey C
-- vlastní developer key (`monkeyC.developerKeyPath` v nastavení VS Code)
-- spuštění v simulátoru: Run (`.vscode/launch.json`)
-- export pro store: `.vscode/export.sh` → `bin/ferrata.iq`
+- Connect IQ SDK 9.x and the Monkey C extension for VS Code
+- Your own developer key (`monkeyC.developerKeyPath` in VS Code settings)
+- Run in the simulator: Run (`.vscode/launch.json`)
+- Export for the store: `.vscode/export.sh` → `bin/ferrata.iq`
 
-## Podpora
-Pokud ti appka udělá radost: [buymeacoffee.com/rutovak](https://buymeacoffee.com/rutovak)
+## Project layout
+- `source/` – app code (model, view, menus, grades, ferrata database)
+- `resources/strings/` – English strings (default), `resources-ces/strings/` – Czech translation
+- `resources/data/ferratas.json` – ferrata database
+- `store/` – store listing text and screenshots
 
-## Licence
-Kód: MIT (viz LICENSE). Data ferrat (`resources/data/ferraty.json`) © OpenStreetMap contributors, licence [ODbL](https://www.openstreetmap.org/copyright).
+## Support
+If you like the app: [buymeacoffee.com/rutovak](https://buymeacoffee.com/rutovak)
+
+## License
+Code: MIT (see LICENSE). Ferrata data (`resources/data/ferratas.json`) © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright).

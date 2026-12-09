@@ -28,7 +28,7 @@ class FerrataDelegate extends WatchUi.BehaviorDelegate {
         return true;
     }
 
-    // BACK/LAP: při záznamu konec úseku a výběr dalšího
+    // BACK/LAP: while recording, end the current section and pick the next one
     function onBack() {
         var m = gModel as FerrataModel;
         if (m.state == STATE_RECORDING) {
@@ -48,7 +48,7 @@ class FerrataDelegate extends WatchUi.BehaviorDelegate {
         return false;
     }
 
-    // MENU (dlouze UP): nastavení
+    // MENU (hold UP): settings
     function onMenu() {
         openSettingsMenu();
         return true;
@@ -68,11 +68,11 @@ class FerrataDelegate extends WatchUi.BehaviorDelegate {
 }
 
 function openPauseMenu() {
-    var menu = new WatchUi.Menu2({ :title => "Pauza" });
-    menu.addItem(new WatchUi.MenuItem("Pokračovat", null, :resume, null));
-    menu.addItem(new WatchUi.MenuItem("Uložit", null, :save, null));
-    menu.addItem(new WatchUi.MenuItem("Stupnice", Grades.useHusler() ? "K1–K6" : "A–F", :scale, null));
-    menu.addItem(new WatchUi.MenuItem("Zahodit", null, :discard, null));
+    var menu = new WatchUi.Menu2({ :title => L.t(Rez.Strings.PauseTitle) });
+    menu.addItem(new WatchUi.MenuItem(L.t(Rez.Strings.PauseResume), null, :resume, null));
+    menu.addItem(new WatchUi.MenuItem(L.t(Rez.Strings.PauseSave), null, :save, null));
+    menu.addItem(new WatchUi.MenuItem(L.t(Rez.Strings.Scale), Grades.useHusler() ? "K1–K6" : "A–F", :scale, null));
+    menu.addItem(new WatchUi.MenuItem(L.t(Rez.Strings.Discard), null, :discard, null));
     WatchUi.pushView(menu, new PauseMenuDelegate(), WatchUi.SLIDE_UP);
 }
 
@@ -96,7 +96,7 @@ class PauseMenuDelegate extends WatchUi.Menu2InputDelegate {
             item.setSubLabel(Grades.useHusler() ? "K1–K6" : "A–F");
             WatchUi.requestUpdate();
         } else if (id == :discard) {
-            WatchUi.pushView(new WatchUi.Confirmation("Opravdu zahodit?"),
+            WatchUi.pushView(new WatchUi.Confirmation(L.t(Rez.Strings.DiscardConfirm)),
                 new DiscardConfirmDelegate(), WatchUi.SLIDE_UP);
         }
     }
@@ -108,12 +108,12 @@ class PauseMenuDelegate extends WatchUi.Menu2InputDelegate {
 
 function openSettingsMenu() {
     var m = gModel as FerrataModel;
-    var menu = new WatchUi.Menu2({ :title => "Nastavení" });
-    menu.addItem(new WatchUi.MenuItem("Stupnice", Grades.useHusler() ? "K1–K6" : "A–F", :scale, null));
+    var menu = new WatchUi.Menu2({ :title => L.t(Rez.Strings.SettingsTitle) });
+    menu.addItem(new WatchUi.MenuItem(L.t(Rez.Strings.Scale), Grades.useHusler() ? "K1–K6" : "A–F", :scale, null));
     var sub = Grades.sportLabel();
-    if (m.session != null) { sub = sub + " (od příště)"; }
-    menu.addItem(new WatchUi.MenuItem("Typ aktivity", sub, :sport, null));
-    menu.addItem(new WatchUi.MenuItem("Data ferrat", "© OpenStreetMap", :about, null));
+    if (m.session != null) { sub = sub + " " + L.t(Rez.Strings.NextTime); }
+    menu.addItem(new WatchUi.MenuItem(L.t(Rez.Strings.ActivityType), sub, :sport, null));
+    menu.addItem(new WatchUi.MenuItem(L.t(Rez.Strings.FerrataData), "© OpenStreetMap", :about, null));
     WatchUi.pushView(menu, new SettingsMenuDelegate(), WatchUi.SLIDE_UP);
 }
 
@@ -132,7 +132,7 @@ class SettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
         } else if (id == :sport) {
             Grades.toggleSport();
             var sub = Grades.sportLabel();
-            if (m.session != null) { sub = sub + " (od příště)"; }
+            if (m.session != null) { sub = sub + " " + L.t(Rez.Strings.NextTime); }
             item.setSubLabel(sub);
         }
         WatchUi.requestUpdate();

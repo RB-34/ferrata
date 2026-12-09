@@ -22,13 +22,13 @@ enum {
     SEG_FERRATA
 }
 
-// Jeden úsek dne: ferrata (nebo její část), nebo přesun
+// One section of the day: a ferrata (or part of it), or a transfer
 class Section {
     var index;
     var type;
-    var name = "";           // název ferraty
-    var variant = "";        // varianta / část
-    var dbIndex = -1;        // index v databázi (-1 = neznámá)
+    var name = "";           // ferrata name
+    var variant = "";        // variant / part
+    var dbIndex = -1;        // database index (-1 = unknown)
     var gradeLo = -1;
     var gradeHi = -1;
 
@@ -52,7 +52,7 @@ class Section {
     }
 
     function title() {
-        if (type == SEG_TRANSFER) { return "Přesun"; }
+        if (type == SEG_TRANSFER) { return L.t(Rez.Strings.Transfer); }
         var t = (name != null && name.length() > 0) ? name : "Ferrata";
         if (variant != null && variant.length() > 0) { t = t + " – " + variant; }
         return t;
@@ -73,8 +73,8 @@ class FerrataModel {
     const P_STEP = 300;
     const STORM_DROP = 2.0;
     const SUN_WARN = [60, 30];
-    const NEAR_M = 150;              // nástup ferraty blíž než 150 m
-    const WALK_SECS = 240;           // 4 min chůze = nabídka přesunu
+    const NEAR_M = 150;              // ferrata start closer than 150 m
+    const WALK_SECS = 240;           // 4 min of walking = suggest a transfer
 
     var state = STATE_IDLE;
     var session = null;
@@ -83,7 +83,7 @@ class FerrataModel {
 
     var sections = [] as Array;
     var current = null;
-    var pendingStart = null;         // snímek v okamžiku stisku LAP
+    var pendingStart = null;         // snapshot taken when LAP was pressed
 
     var vertSpeed = 0.0;
     var _altBuf = [] as Array;
@@ -116,7 +116,7 @@ class FerrataModel {
         _timer.start(method(:onTick), 1000, true);
     }
 
-    // Nejpřesnější dostupný režim (multi-GNSS, L1+L5), jinak výchozí
+    // Most accurate available mode (multi-GNSS, L1+L5), otherwise default
     function enableGps() {
         var opts = { :acquisitionType => Position.LOCATION_CONTINUOUS } as Dictionary;
         if (Position has :hasConfigurationSupport) {
@@ -148,7 +148,7 @@ class FerrataModel {
         return null;
     }
 
-    // ---------- Záznam ----------
+    // ---------- Recording ----------
 
     function ensureSession() {
         if (session != null) { return; }
@@ -169,13 +169,13 @@ class FerrataModel {
             { :mesgType => FitContributor.MESG_TYPE_SESSION, :units => "min" });
         _fHardest = session.createField("hardest", 5, FitContributor.DATA_TYPE_STRING,
             { :mesgType => FitContributor.MESG_TYPE_SESSION, :count => 8 });
-        _fCount = session.createField("ferraty", 6, FitContributor.DATA_TYPE_UINT8,
+        _fCount = session.createField("ferratas", 6, FitContributor.DATA_TYPE_UINT8,
             { :mesgType => FitContributor.MESG_TYPE_SESSION });
         sections = [] as Array;
         current = null;
     }
 
-    // první úsek po START
+    // first section after START
     function startWith(seg) {
         ensureSession();
         session.start();
@@ -197,7 +197,7 @@ class FerrataModel {
         vibe(1);
     }
 
-    // snímek hodnot v okamžiku stisku LAP
+    // snapshot of values at the moment LAP is pressed
     function markLap() {
         var info = Activity.getActivityInfo();
         pendingStart = {
@@ -208,7 +208,7 @@ class FerrataModel {
         };
     }
 
-    // seg: připravený Section (typ, název, obtížnost); časy doplní model
+    // seg: prepared Section (type, name, grade); the model fills in the timing
     function beginSection(seg) {
         if (current != null) {
             closeCurrent(true);
@@ -267,7 +267,7 @@ class FerrataModel {
         state = STATE_IDLE;
     }
 
-    // ---------- Shrnutí ----------
+    // ---------- Summary ----------
 
     function allSections() {
         var all = [] as Array;
@@ -297,7 +297,7 @@ class FerrataModel {
         return { :ferrataMs => fMs, :transferMs => tMs, :hardest => hardest, :ferratas => names.size() };
     }
 
-    // ---------- Průběžné výpočty ----------
+    // ---------- Periodic updates ----------
 
     function onTick() as Void {
         _tick += 1;
@@ -330,15 +330,15 @@ class FerrataModel {
             }
             if (_fVs != null) { _fVs.setData(vertSpeed); }
 
-            // ferrata, ale už to vypadá na chůzi
+            // on a ferrata, but it looks like walking now
             if (c.type == SEG_FERRATA && !_walkSuggested) {
                 if (spd > 0.9 && vertSpeed.abs() < 3.0) { _walkSecs += 1; } else { _walkSecs = 0; }
                 if (_walkSecs >= WALK_SECS) {
                     _walkSuggested = true;
-                    alert("Chůze? LAP = přesun");
+                    alert(L.t(Rez.Strings.AlertWalking));
                 }
             }
-            // přesun a blízko nástupu ferraty
+            // transfer and close to a ferrata start
             if (c.type == SEG_TRANSFER && _tick % 15 == 0) { checkNearFerrata(); }
         }
 
@@ -357,7 +357,7 @@ class FerrataModel {
         if ((n[1] as Float) <= NEAR_M && n[0] != _suggestedFerrata) {
             _suggestedFerrata = n[0];
             var f = db.get(n[0]);
-            alert("Nástup: " + (f["n"] as String));
+            alert((L.t(Rez.Strings.AlertApproach) + " ") + (f["n"] as String));
         }
     }
 
@@ -386,7 +386,7 @@ class FerrataModel {
                 if (pressureDrop >= STORM_DROP && state == STATE_RECORDING
                         && now - _stormAlertAt > 1800) {
                     _stormAlertAt = now;
-                    alert("Tlak rychle klesá");
+                    alert(L.t(Rez.Strings.AlertPressure));
                 }
             }
         }
@@ -409,7 +409,7 @@ class FerrataModel {
             var w = SUN_WARN[i];
             if (left <= w && left > 0 && _sunWarned.indexOf(w) < 0) {
                 _sunWarned.add(w);
-                alert("Západ za " + left.format("%d") + " min");
+                alert((L.t(Rez.Strings.AlertSunset) + " ") + left.format("%d") + " min");
             }
         }
     }
@@ -419,7 +419,7 @@ class FerrataModel {
         return ((sunset as Time.Moment).value() - Time.now().value()) / 60;
     }
 
-    // ---------- Upozornění ----------
+    // ---------- Alerts ----------
 
     var alertText = null;
     var alertUntil = 0;

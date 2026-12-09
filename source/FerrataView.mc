@@ -27,8 +27,8 @@ const JC = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
 const JL = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;
 const JR = Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER;
 
-// Všechny rozměry se počítají z velikosti displeje (referenční 416 px)
-// a ze skutečné výšky fontů, takže se rozložení přizpůsobí jakýmkoli hodinkám.
+// All dimensions are derived from the screen size (416 px reference)
+// and the actual font heights, so the layout adapts to any watch.
 class FerrataView extends WatchUi.View {
 
     var page = 0;
@@ -63,7 +63,7 @@ class FerrataView extends WatchUi.View {
         _s = (_w < _h ? _w : _h) / 416.0;
         _round = System.getDeviceSettings().screenShape == System.SCREEN_SHAPE_ROUND;
 
-        // vektorové fonty škálované podle displeje; systémové jen jako záloha
+        // vector fonts scaled to the screen; system fonts only as a fallback
         if (Graphics has :getVectorFont) {
             _vfBig = Graphics.getVectorFont({
                 :face => ["RobotoCondensedBold", "RobotoCondensedRegular", "RobotoRegular"],
@@ -84,7 +84,7 @@ class FerrataView extends WatchUi.View {
         _bh = dc.getFontHeight(bigFont());
     }
 
-    // ---------- Rozměry ----------
+    // ---------- Dimensions ----------
 
     function S(v) {
         return (v * _s).toNumber();
@@ -94,7 +94,7 @@ class FerrataView extends WatchUi.View {
         return (_vfBig != null) ? _vfBig : Graphics.FONT_NUMBER_MEDIUM;
     }
 
-    // polovina šířky kruhu ve výšce y (s okrajem)
+    // half width of the round screen at height y (minus margin)
     function halfChord(y, margin) {
         if (!_round) { return _w / 2 - margin; }
         var dy = (y - _cy).abs();
@@ -107,13 +107,13 @@ class FerrataView extends WatchUi.View {
         return _lh + S(2) + _vh;
     }
 
-    // začátek bloku výšky `total` vycentrovaného mezi top a bottom
+    // top of a block of height `total` centred between top and bottom
     function startY(top, bottom, total) {
         var free = bottom - top - total;
         return top + (free > 0 ? free / 2 : 0);
     }
 
-    // mezera mezi n bloky: preferovaná, ale zmenšená, aby se obsah vešel
+    // gap between n blocks: preferred size, shrunk so the content fits
     function fitGap(top, bottom, fixed, n, pref) {
         if (n <= 0) { return 0; }
         var g = (bottom - top - fixed) / n;
@@ -122,7 +122,7 @@ class FerrataView extends WatchUi.View {
         return g;
     }
 
-    // vzdálenost středů dvou sloupců od osy pro řádek y..y+h
+    // offset of two column centres from the axis for row y..y+h
     function colX(y, h) {
         var a = halfChord(y, S(30));
         var b = halfChord(y + h, S(30));
@@ -132,7 +132,7 @@ class FerrataView extends WatchUi.View {
         return (c > mx) ? mx : c;
     }
 
-    // ---------- Kreslení ----------
+    // ---------- Drawing ----------
 
     function onUpdate(dc) {
         dc.setColor(Pal.BG, Pal.BG);
@@ -166,13 +166,13 @@ class FerrataView extends WatchUi.View {
         dc.drawText(x, y, font, str, just);
     }
 
-    // popisek nad hodnotou; y = horní hrana bloku
+    // label above value; y = top edge of the block
     function pair(dc, x, y, labelStr, valueStr, color) {
         text(dc, x, y + _lh / 2, _fL, labelStr, Pal.SEC, JC);
         text(dc, x, y + _lh + S(2) + _vh / 2, _fV, valueStr, color, JC);
     }
 
-    // dvojice ve sloupci s omezenou šířkou
+    // label/value pair in a column of limited width
     function pairW(dc, x, y, labelStr, valueStr, color, maxW) {
         text(dc, x, y + _lh / 2, _fL, fit(dc, labelStr, _fL, maxW), Pal.SEC, JC);
         text(dc, x, y + _lh + S(2) + _vh / 2, _fV, fit(dc, valueStr, _fV, maxW), color, JC);
@@ -188,13 +188,13 @@ class FerrataView extends WatchUi.View {
         return t + "…";
     }
 
-    // vrací spodní hranu hlavičky
+    // returns the bottom edge of the header
     function drawHeader(dc, m) {
         var txt = "FERRATA";
         var col = Pal.SEC;
-        if (m.state == STATE_RECORDING) { txt = "ZÁZNAM"; col = Pal.ACCENT; }
-        else if (m.state == STATE_PAUSED) { txt = "II PAUZA"; col = Pal.RED; }
-        else if (m.state == STATE_DONE) { txt = "ULOŽENO"; col = Pal.OK; }
+        if (m.state == STATE_RECORDING) { txt = L.t(Rez.Strings.HdrRecording); col = Pal.ACCENT; }
+        else if (m.state == STATE_PAUSED) { txt = L.t(Rez.Strings.HdrPaused); col = Pal.RED; }
+        else if (m.state == STATE_DONE) { txt = L.t(Rez.Strings.HdrSaved); col = Pal.OK; }
 
         var y = S(30) + _lh / 2;
         if (m.state == STATE_RECORDING && m.current != null) {
@@ -240,12 +240,12 @@ class FerrataView extends WatchUi.View {
         text(dc, _cx, _cy, _fT, fit(dc, str, _fT, hw * 2 - S(20)), Pal.BG, JC);
     }
 
-    // ---------- Před startem ----------
+    // ---------- Before start ----------
 
     function drawIdle(dc, m, top, bottom) {
         var q = m.gpsQuality;
-        var gpsTxt = (q >= Position.QUALITY_GOOD) ? "GPS připraveno"
-            : ((q >= Position.QUALITY_POOR) ? "GPS slabé" : "Hledám GPS…");
+        var gpsTxt = (q >= Position.QUALITY_GOOD) ? L.t(Rez.Strings.GpsReady)
+            : ((q >= Position.QUALITY_POOR) ? L.t(Rez.Strings.GpsWeak) : L.t(Rez.Strings.GpsSearching));
 
         var pos = m.position();
         var near = (pos != null) ? m.db.nearest(pos[0], pos[1], 1) : [] as Array;
@@ -253,7 +253,7 @@ class FerrataView extends WatchUi.View {
 
         var blockH = hasNear ? (_lh + S(2) + _th + S(2) + _lh) : pairH();
         var avail = bottom - top;
-        // nápověda: 3 řádky, při nedostatku místa jen typ aktivity, nebo nic
+        // hints: 3 lines; if space is short, only the activity type, or nothing
         var hints = 3;
         var hintsH = _lh * 3 + S(12);
         if (_vh + blockH + hintsH + 4 > avail) { hints = 1; hintsH = _lh; }
@@ -269,7 +269,7 @@ class FerrataView extends WatchUi.View {
         if (hasNear) {
             var n = near[0] as Array;
             var r = m.db.gradeRange(n[0]);
-            text(dc, _cx, y + _lh / 2, _fL, "nejbližší ferrata", Pal.SEC, JC);
+            text(dc, _cx, y + _lh / 2, _fL, L.t(Rez.Strings.NearestFerrata), Pal.SEC, JC);
             y += _lh + S(2);
             var hw = halfChord(y + _th / 2, S(24));
             text(dc, _cx, y + _th / 2, _fT, fit(dc, m.db.get(n[0])["n"] as String, _fT, hw * 2), Pal.TEXT, JC);
@@ -279,13 +279,13 @@ class FerrataView extends WatchUi.View {
         } else {
             var info = Activity.getActivityInfo();
             var alt = (info != null && info.altitude != null) ? info.altitude.toNumber().format("%d") + " m" : "-- m";
-            pair(dc, _cx, y, "výška", alt, Pal.TEXT);
+            pair(dc, _cx, y, L.t(Rez.Strings.Altitude), alt, Pal.TEXT);
             y += pairH();
         }
         y += gap;
         if (hints == 3) {
-            text(dc, _cx, y + _lh / 2, _fL, "START = začít", Pal.SEC, JC);
-            text(dc, _cx, y + _lh + S(6) + _lh / 2, _fL, "LAP = další úsek", Pal.SEC, JC);
+            text(dc, _cx, y + _lh / 2, _fL, L.t(Rez.Strings.HintStart), Pal.SEC, JC);
+            text(dc, _cx, y + _lh + S(6) + _lh / 2, _fL, L.t(Rez.Strings.HintLap), Pal.SEC, JC);
             y += 2 * (_lh + S(6));
         }
         if (hints >= 1) {
@@ -294,14 +294,14 @@ class FerrataView extends WatchUi.View {
         }
     }
 
-    // ---------- Hlavní obrazovka ----------
+    // ---------- Main screen ----------
 
     function drawMain(dc, m, top, bottom) {
         var info = Activity.getActivityInfo();
         var c = m.current;
         var segH = (c != null) ? _th : 0;
         var fixed = _bh + pairH() * 2;
-        // úsek se zobrazí jen když se vejde
+        // show the section line only if it fits
         if (c != null && fixed + segH + 8 > bottom - top) { c = null; segH = 0; }
         var nGaps = (c != null) ? 3 : 2;
         var gap = fitGap(top, bottom, fixed + segH, nGaps, S(10));
@@ -315,8 +315,8 @@ class FerrataView extends WatchUi.View {
         var alt = (info != null && info.altitude != null) ? info.altitude.toNumber().format("%d") : "--";
         var asc = (info != null && info.totalAscent != null) ? info.totalAscent.format("%d") : "--";
         var cx1 = colX(y, pairH());
-        pairW(dc, _cx - cx1, y, "výška", alt + " m", Pal.TEXT, cx1 * 2 - S(8));
-        pairW(dc, _cx + cx1, y, "stoupání", "+" + asc + " m", Pal.TEXT, cx1 * 2 - S(8));
+        pairW(dc, _cx - cx1, y, L.t(Rez.Strings.Altitude), alt + " m", Pal.TEXT, cx1 * 2 - S(8));
+        pairW(dc, _cx + cx1, y, L.t(Rez.Strings.Ascent), "+" + asc + " m", Pal.TEXT, cx1 * 2 - S(8));
         y += pairH() + gap;
 
         var vs = m.vertSpeed;
@@ -324,7 +324,7 @@ class FerrataView extends WatchUi.View {
         var hr = (info != null && info.currentHeartRate != null) ? info.currentHeartRate.format("%d") : "--";
         var cx2 = colX(y, pairH());
         pairW(dc, _cx - cx2, y, "m/min", vsTxt, vs > 0.5 ? Pal.ACCENT : Pal.TEXT, cx2 * 2 - S(8));
-        pairW(dc, _cx + cx2, y, "tep", hr, Pal.TEXT, cx2 * 2 - S(8));
+        pairW(dc, _cx + cx2, y, L.t(Rez.Strings.HeartRate), hr, Pal.TEXT, cx2 * 2 - S(8));
         y += pairH();
 
         if (c != null) {
@@ -338,11 +338,11 @@ class FerrataView extends WatchUi.View {
         }
     }
 
-    // ---------- Úseky ----------
+    // ---------- Sections ----------
 
     function drawSections(dc, m, top, bottom) {
         var y = top + S(4);
-        text(dc, _cx, y + _lh / 2, _fL, "ÚSEKY DNE", Pal.SEC, JC);
+        text(dc, _cx, y + _lh / 2, _fL, L.t(Rez.Strings.HdrSections), Pal.SEC, JC);
         y += _lh + S(10);
 
         var rowH = _lh + S(12);
@@ -368,7 +368,7 @@ class FerrataView extends WatchUi.View {
             var gX = _cx + hw - timeW - S(14) - gW;
             if (g.length() > 0) { text(dc, gX, yc, _fL, g, Pal.ACCENT, JL); }
 
-            var nm = isF ? ((s.name != null && s.name.length() > 0) ? s.name : "Ferrata") : "Přesun";
+            var nm = isF ? ((s.name != null && s.name.length() > 0) ? s.name : "Ferrata") : L.t(Rez.Strings.Transfer);
             if (isF && s.variant != null && s.variant.length() > 0) { nm = s.variant; }
             var nameX = _cx - hw + S(18);
             var nameW = gX - nameX - S(10);
@@ -378,7 +378,7 @@ class FerrataView extends WatchUi.View {
         }
     }
 
-    // ---------- Shrnutí po uložení ----------
+    // ---------- Summary after save ----------
 
     function drawSummary(dc, m, top, bottom) {
         var sum = m.summary();
@@ -394,25 +394,25 @@ class FerrataView extends WatchUi.View {
         var total = fixed + gap * 3;
         var y = startY(top, bottom, total);
 
-        pair(dc, _cx, y, "celkem", fmtDuration(tot), Pal.TEXT);
+        pair(dc, _cx, y, L.t(Rez.Strings.Total), fmtDuration(tot), Pal.TEXT);
         y += pairH() + gap;
         var c1 = colX(y, pairH());
-        pairW(dc, _cx - c1, y, "na ferratách", fmtDuration(sum[:ferrataMs]), Pal.ACCENT, c1 * 2 - S(8));
-        pairW(dc, _cx + c1, y, "přesuny", fmtDuration(sum[:transferMs]), Pal.TEXT, c1 * 2 - S(8));
+        pairW(dc, _cx - c1, y, L.t(Rez.Strings.OnFerratas), fmtDuration(sum[:ferrataMs]), Pal.ACCENT, c1 * 2 - S(8));
+        pairW(dc, _cx + c1, y, L.t(Rez.Strings.Transfers), fmtDuration(sum[:transferMs]), Pal.TEXT, c1 * 2 - S(8));
         y += pairH() + gap;
         var c2 = colX(y, pairH());
-        pairW(dc, _cx - c2, y, "stoupání", "+" + asc.format("%d") + " m", Pal.TEXT, c2 * 2 - S(8));
-        pairW(dc, _cx + c2, y, "nejtěžší", sum[:hardest] >= 0 ? Grades.name(sum[:hardest]) : "–", Pal.ACCENT, c2 * 2 - S(8));
+        pairW(dc, _cx - c2, y, L.t(Rez.Strings.Ascent), "+" + asc.format("%d") + " m", Pal.TEXT, c2 * 2 - S(8));
+        pairW(dc, _cx + c2, y, L.t(Rez.Strings.Hardest), sum[:hardest] >= 0 ? Grades.name(sum[:hardest]) : "–", Pal.ACCENT, c2 * 2 - S(8));
         y += pairH() + gap;
 
         var nF = sum[:ferratas];
-        var word = (nF == 1) ? " ferrata" : ((nF >= 2 && nF <= 4) ? " ferraty" : " ferrat");
+        var word = (nF == 1) ? " " + L.t(Rez.Strings.CountOne) : ((nF >= 2 && nF <= 4) ? " " + L.t(Rez.Strings.CountFew) : " " + L.t(Rez.Strings.CountMany));
         text(dc, _cx, y + _lh / 2, _fL, nF.format("%d") + word, Pal.TEXT, JC);
         y += _lh + S(8);
-        if (showHint) { text(dc, _cx, y + _lh / 2, _fL, "BACK = nový den", Pal.SEC, JC); }
+        if (showHint) { text(dc, _cx, y + _lh / 2, _fL, L.t(Rez.Strings.HintNewDay), Pal.SEC, JC); }
     }
 
-    // ---------- Bezpečnost ----------
+    // ---------- Safety ----------
 
     function drawSafety(dc, m, top, bottom) {
         var sunTxt = "--:--";
@@ -423,15 +423,15 @@ class FerrataView extends WatchUi.View {
             sunTxt = t.hour.format("%d") + ":" + t.min.format("%02d");
             var left = m.minutesToSunset();
             if (left != null && left > 0) {
-                leftTxt = "za " + (left / 60).format("%d") + " h " + (left % 60).format("%02d") + " min";
+                leftTxt = (L.t(Rez.Strings.SunsetInPrefix) + " ") + (left / 60).format("%d") + " h " + (left % 60).format("%02d") + " min";
                 if (left <= 60) { sunCol = Pal.ACCENT; }
             } else if (left != null) {
-                leftTxt = "po západu";
+                leftTxt = L.t(Rez.Strings.AfterSunset);
                 sunCol = Pal.RED;
             }
         }
 
-        var pTxt = "měřím…";
+        var pTxt = L.t(Rez.Strings.Measuring);
         var pCol = Pal.SEC;
         if (m.pressureDrop != null) {
             var d = m.pressureDrop;
@@ -440,7 +440,7 @@ class FerrataView extends WatchUi.View {
         }
         var bat = System.getSystemStats().battery;
 
-        // blok s horskou službou jen když se vejde
+        // mountain rescue block only if it fits
         var showHs = true;
         var fixed = pairH() + S(2) + _lh + (_lh + S(2) + _th) + _vh + S(4) + _lh + S(2) + _th;
         if (fixed + 4 > bottom - top) { showHs = false; fixed = pairH() + S(2) + _lh + (_lh + S(2) + _th) + _vh; }
@@ -448,15 +448,15 @@ class FerrataView extends WatchUi.View {
         var total = fixed + gap * 2;
         var y = startY(top, bottom, total);
 
-        pair(dc, _cx, y, "západ slunce", sunTxt, sunCol);
+        pair(dc, _cx, y, L.t(Rez.Strings.Sunset), sunTxt, sunCol);
         y += pairH() + S(2);
         text(dc, _cx, y + _lh / 2, _fL, leftTxt, Pal.SEC, JC);
         y += _lh + gap;
 
         var c3 = colX(y, _lh + S(2) + _th);
         var w3 = c3 * 2 - S(8);
-        text(dc, _cx - c3, y + _lh / 2, _fL, "tlak", Pal.SEC, JC);
-        text(dc, _cx + c3, y + _lh / 2, _fL, "baterie", Pal.SEC, JC);
+        text(dc, _cx - c3, y + _lh / 2, _fL, L.t(Rez.Strings.Pressure), Pal.SEC, JC);
+        text(dc, _cx + c3, y + _lh / 2, _fL, L.t(Rez.Strings.Battery), Pal.SEC, JC);
         y += _lh + S(2);
         text(dc, _cx - c3, y + _th / 2, _fT, fit(dc, pTxt, _fT, w3), pCol, JC);
         text(dc, _cx + c3, y + _th / 2, _fT, bat.format("%d") + " %", bat <= 20 ? Pal.RED : Pal.TEXT, JC);
@@ -465,12 +465,12 @@ class FerrataView extends WatchUi.View {
         text(dc, _cx, y + _vh / 2, _fV, "112", Pal.RED, JC);
         if (!showHs) { return; }
         y += _vh + S(4);
-        text(dc, _cx, y + _lh / 2, _fL, "Horská služba ČR", Pal.TEXT, JC);
+        text(dc, _cx, y + _lh / 2, _fL, L.t(Rez.Strings.MountainRescue), Pal.TEXT, JC);
         y += _lh + S(2);
         text(dc, _cx, y + _th / 2, _fT, "+420 1210", Pal.TEXT, JC);
     }
 
-    // ---------- Pomocné ----------
+    // ---------- Helpers ----------
 
     function fmtDuration(ms) {
         var s = (ms / 1000).toNumber();

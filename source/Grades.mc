@@ -1,7 +1,7 @@
 import Toybox.Lang;
 import Toybox.Application.Storage;
 
-// Obtížnost jako index 0..10: A, A/B, B, B/C, C, C/D, D, D/E, E, E/F, F
+// Grade as index 0..10: A, A/B, B, B/C, C, C/D, D, D/E, E, E/F, F
 module Grades {
     const SCHALL = ["A", "A/B", "B", "B/C", "C", "C/D", "D", "D/E", "E", "E/F", "F"];
     const KEY_HUSLER = "husler";
@@ -15,7 +15,7 @@ module Grades {
         Storage.setValue(KEY_HUSLER, !useHusler());
     }
 
-    // Typ aktivity ve FIT (Strava ho čte ze session.sport)
+    // Activity type in the FIT file (Strava reads it from session.sport)
     const KEY_CLIMB = "sportClimb";
 
     function sportClimb() {
@@ -28,7 +28,7 @@ module Grades {
     }
 
     function sportLabel() {
-        return sportClimb() ? "Lezení" : "Horolezectví";
+        return sportClimb() ? L.t(Rez.Strings.SportClimb) : L.t(Rez.Strings.SportMountaineering);
     }
 
     function name(i) {

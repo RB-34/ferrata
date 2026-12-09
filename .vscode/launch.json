@@ -4,7 +4,7 @@
     {
       "type": "monkeyc",
       "request": "launch",
-      "name": "Run Ferrata (fēnix 8 43mm)",
+      "name": "Run Ferrata (f\u0113nix 8 43mm)",
       "stopAtLaunch": false,
       "device": "fenix843mm"
     }

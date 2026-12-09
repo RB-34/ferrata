@@ -1,0 +1,72 @@
+<strings>
+    <!-- Czech translation -->
+    <string id="AppName">Ferrata</string>
+    <string id="VsTitle">Vertikální rychlost</string>
+    <string id="VsLabel">Vert. rychlost</string>
+    <string id="VsUnit">m/min</string>
+    <string id="SegLabel">Úsek</string>
+    <string id="GradeLabel">Obtížnost</string>
+    <string id="FerMinLabel">Na ferratách</string>
+    <string id="TrMinLabel">Přesuny</string>
+    <string id="MinUnit">min</string>
+    <string id="HardLabel">Nejtěžší</string>
+    <string id="CountLabel">Ferraty</string>
+    <string id="Empty"> </string>
+
+    <string id="StStart">Začínám</string>
+    <string id="StNextSection">Další úsek</string>
+    <string id="MiFerrataSub">vybrat z okolí</string>
+    <string id="MiTransferSub">nástup, chůze, sestup</string>
+    <string id="MiNextPart">Další část</string>
+    <string id="MiOtherFerrata">Jiná ferrata</string>
+    <string id="MiOtherFerrataSub">jen zadat obtížnost</string>
+    <string id="MiMainRoute">Hlavní</string>
+    <string id="MiUnsureVariant">Nevím / víc variant</string>
+    <string id="MiGrade">Obtížnost</string>
+    <string id="MiDontKnow">Nevím</string>
+    <string id="Transfer">Přesun</string>
+    <string id="SportClimb">Lezení</string>
+    <string id="SportMountaineering">Horolezectví</string>
+    <string id="PauseTitle">Pauza</string>
+    <string id="PauseResume">Pokračovat</string>
+    <string id="PauseSave">Uložit</string>
+    <string id="Scale">Stupnice</string>
+    <string id="Discard">Zahodit</string>
+    <string id="DiscardConfirm">Opravdu zahodit?</string>
+    <string id="SettingsTitle">Nastavení</string>
+    <string id="ActivityType">Typ aktivity</string>
+    <string id="NextTime">(od příště)</string>
+    <string id="FerrataData">Data ferrat</string>
+    <string id="AlertWalking">Chůze? LAP = přesun</string>
+    <string id="AlertApproach">Nástup:</string>
+    <string id="AlertPressure">Tlak rychle klesá</string>
+    <string id="AlertSunset">Západ za</string>
+    <string id="HdrRecording">ZÁZNAM</string>
+    <string id="HdrPaused">II PAUZA</string>
+    <string id="HdrSaved">ULOŽENO</string>
+    <string id="GpsReady">GPS připraveno</string>
+    <string id="GpsWeak">GPS slabé</string>
+    <string id="GpsSearching">Hledám GPS…</string>
+    <string id="NearestFerrata">nejbližší ferrata</string>
+    <string id="Altitude">výška</string>
+    <string id="Ascent">stoupání</string>
+    <string id="HeartRate">tep</string>
+    <string id="HintStart">START = začít</string>
+    <string id="HintLap">LAP = další úsek</string>
+    <string id="HdrSections">ÚSEKY DNE</string>
+    <string id="Total">celkem</string>
+    <string id="OnFerratas">na ferratách</string>
+    <string id="Transfers">přesuny</string>
+    <string id="Hardest">nejtěžší</string>
+    <string id="CountOne">ferrata</string>
+    <string id="CountFew">ferraty</string>
+    <string id="CountMany">ferrat</string>
+    <string id="HintNewDay">BACK = nový den</string>
+    <string id="AfterSunset">po západu</string>
+    <string id="SunsetInPrefix">za</string>
+    <string id="Measuring">měřím…</string>
+    <string id="Sunset">západ slunce</string>
+    <string id="Pressure">tlak</string>
+    <string id="Battery">baterie</string>
+    <string id="MountainRescue">Horská služba ČR</string>
+</strings>

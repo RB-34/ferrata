@@ -1,9 +1,9 @@
 import Toybox.Lang;
 import Toybox.WatchUi;
 
-// Průchod menu výběru úseku: typ → ferrata → varianta / obtížnost
+// Section picker flow: type -> ferrata -> variant / grade
 var gMenuDepth = 0;
-var gMenuStart = false;      // true = první úsek po START, false = LAP
+var gMenuStart = false;      // true = first section after START, false = LAP
 
 function pushMenu(menu, delegate) {
     gMenuDepth += 1;
@@ -32,18 +32,18 @@ function fmtKm(m) {
     return (m / 1000).toNumber() + " km";
 }
 
-// ---------- 1. Typ úseku ----------
+// ---------- 1. Section type ----------
 
 function openSegmentTypeMenu(isStart) {
     gMenuStart = isStart;
     gMenuDepth = 0;
     var m = gModel as FerrataModel;
-    var menu = new WatchUi.Menu2({ :title => isStart ? "Začínám" : "Další úsek" });
-    menu.addItem(new WatchUi.MenuItem("Ferrata", "vybrat z okolí", 1, null));
-    menu.addItem(new WatchUi.MenuItem("Přesun", "nástup, chůze, sestup", 2, null));
+    var menu = new WatchUi.Menu2({ :title => isStart ? L.t(Rez.Strings.StStart) : L.t(Rez.Strings.StNextSection) });
+    menu.addItem(new WatchUi.MenuItem("Ferrata", L.t(Rez.Strings.MiFerrataSub), 1, null));
+    menu.addItem(new WatchUi.MenuItem(L.t(Rez.Strings.Transfer), L.t(Rez.Strings.MiTransferSub), 2, null));
     var c = m.current;
     if (!isStart && c != null && (c as Section).type == SEG_FERRATA) {
-        menu.addItem(new WatchUi.MenuItem("Další část", (c as Section).title(), 3, null));
+        menu.addItem(new WatchUi.MenuItem(L.t(Rez.Strings.MiNextPart), (c as Section).title(), 3, null));
     }
     pushMenu(menu, new SegmentTypeDelegate());
 }
@@ -74,7 +74,7 @@ class SegmentTypeDelegate extends WatchUi.Menu2InputDelegate {
     }
 }
 
-// ---------- 2. Ferrata z databáze ----------
+// ---------- 2. Ferrata from the database ----------
 
 function openFerrataPicker() {
     var m = gModel as FerrataModel;
@@ -95,7 +95,7 @@ function openFerrataPicker() {
                 Grades.range(r2[0], r2[1]), j, null));
         }
     }
-    menu.addItem(new WatchUi.MenuItem("Jiná ferrata", "jen zadat obtížnost", -1, null));
+    menu.addItem(new WatchUi.MenuItem(L.t(Rez.Strings.MiOtherFerrata), L.t(Rez.Strings.MiOtherFerrataSub), -1, null));
     pushMenu(menu, new FerrataPickerDelegate());
 }
 
@@ -135,7 +135,7 @@ function makeFerrata(dbIndex, variant, lo, hi) {
     return s;
 }
 
-// ---------- 3. Varianta ----------
+// ---------- 3. Variant ----------
 
 var gVariantFerrata = -1;
 
@@ -146,11 +146,11 @@ function openVariantMenu(dbIndex) {
     var vs = m.db.variants(dbIndex);
     for (var i = 0; i < vs.size(); i++) {
         var v = vs[i] as Array;
-        var label = ((v[0] as String).length() > 0) ? v[0] as String : "Hlavní";
+        var label = ((v[0] as String).length() > 0) ? v[0] as String : L.t(Rez.Strings.MiMainRoute);
         menu.addItem(new WatchUi.MenuItem(label, Grades.range(v[1], v[2]), i, null));
     }
     var r = m.db.gradeRange(dbIndex);
-    menu.addItem(new WatchUi.MenuItem("Nevím / víc variant", Grades.range(r[0], r[1]), -1, null));
+    menu.addItem(new WatchUi.MenuItem(L.t(Rez.Strings.MiUnsureVariant), Grades.range(r[0], r[1]), -1, null));
     pushMenu(menu, new VariantDelegate());
 }
 
@@ -176,7 +176,7 @@ class VariantDelegate extends WatchUi.Menu2InputDelegate {
     }
 }
 
-// ---------- 4. Ruční obtížnost ----------
+// ---------- 4. Manual grade ----------
 
 var gGradeName = "";
 var gGradeVariant = "";
@@ -184,11 +184,11 @@ var gGradeVariant = "";
 function openGradeMenu(name, variant) {
     gGradeName = name;
     gGradeVariant = variant;
-    var menu = new WatchUi.Menu2({ :title => "Obtížnost" });
+    var menu = new WatchUi.Menu2({ :title => L.t(Rez.Strings.MiGrade) });
     for (var i = 0; i < Grades.SCHALL.size(); i++) {
         menu.addItem(new WatchUi.MenuItem(Grades.name(i), null, i, null));
     }
-    menu.addItem(new WatchUi.MenuItem("Nevím", null, -1, null));
+    menu.addItem(new WatchUi.MenuItem(L.t(Rez.Strings.MiDontKnow), null, -1, null));
     pushMenu(menu, new GradeDelegate());
 }
 

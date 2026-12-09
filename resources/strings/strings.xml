@@ -1,14 +1,72 @@
 <strings>
+    <!-- Default (English) strings -->
     <string id="AppName">Ferrata</string>
-    <string id="VsTitle">Vertikální rychlost</string>
-    <string id="VsLabel">Vert. rychlost</string>
+    <string id="VsTitle">Vertical speed</string>
+    <string id="VsLabel">Vert. speed</string>
     <string id="VsUnit">m/min</string>
-    <string id="SegLabel">Úsek</string>
-    <string id="GradeLabel">Obtížnost</string>
-    <string id="FerMinLabel">Na ferratách</string>
-    <string id="TrMinLabel">Přesuny</string>
+    <string id="SegLabel">Section</string>
+    <string id="GradeLabel">Grade</string>
+    <string id="FerMinLabel">On ferratas</string>
+    <string id="TrMinLabel">Transfers</string>
     <string id="MinUnit">min</string>
-    <string id="HardLabel">Nejtěžší</string>
-    <string id="CountLabel">Ferraty</string>
+    <string id="HardLabel">Hardest</string>
+    <string id="CountLabel">Ferratas</string>
     <string id="Empty"> </string>
+
+    <string id="StStart">Start</string>
+    <string id="StNextSection">Next section</string>
+    <string id="MiFerrataSub">pick nearby</string>
+    <string id="MiTransferSub">approach, walk, descent</string>
+    <string id="MiNextPart">Next part</string>
+    <string id="MiOtherFerrata">Other ferrata</string>
+    <string id="MiOtherFerrataSub">set grade only</string>
+    <string id="MiMainRoute">Main route</string>
+    <string id="MiUnsureVariant">Not sure / several</string>
+    <string id="MiGrade">Grade</string>
+    <string id="MiDontKnow">Don't know</string>
+    <string id="Transfer">Transfer</string>
+    <string id="SportClimb">Rock climbing</string>
+    <string id="SportMountaineering">Mountaineering</string>
+    <string id="PauseTitle">Paused</string>
+    <string id="PauseResume">Resume</string>
+    <string id="PauseSave">Save</string>
+    <string id="Scale">Grade scale</string>
+    <string id="Discard">Discard</string>
+    <string id="DiscardConfirm">Discard activity?</string>
+    <string id="SettingsTitle">Settings</string>
+    <string id="ActivityType">Activity type</string>
+    <string id="NextTime">(next activity)</string>
+    <string id="FerrataData">Ferrata data</string>
+    <string id="AlertWalking">Walking? LAP = transfer</string>
+    <string id="AlertApproach">Approach:</string>
+    <string id="AlertPressure">Pressure dropping fast</string>
+    <string id="AlertSunset">Sunset in</string>
+    <string id="HdrRecording">RECORDING</string>
+    <string id="HdrPaused">II PAUSED</string>
+    <string id="HdrSaved">SAVED</string>
+    <string id="GpsReady">GPS ready</string>
+    <string id="GpsWeak">GPS weak</string>
+    <string id="GpsSearching">Finding GPS…</string>
+    <string id="NearestFerrata">nearest ferrata</string>
+    <string id="Altitude">altitude</string>
+    <string id="Ascent">ascent</string>
+    <string id="HeartRate">HR</string>
+    <string id="HintStart">START = begin</string>
+    <string id="HintLap">LAP = next section</string>
+    <string id="HdrSections">TODAY'S SECTIONS</string>
+    <string id="Total">total</string>
+    <string id="OnFerratas">on ferratas</string>
+    <string id="Transfers">transfers</string>
+    <string id="Hardest">hardest</string>
+    <string id="CountOne">ferrata</string>
+    <string id="CountFew">ferratas</string>
+    <string id="CountMany">ferratas</string>
+    <string id="HintNewDay">BACK = new day</string>
+    <string id="AfterSunset">after sunset</string>
+    <string id="SunsetInPrefix">in</string>
+    <string id="Measuring">measuring…</string>
+    <string id="Sunset">sunset</string>
+    <string id="Pressure">pressure</string>
+    <string id="Battery">battery</string>
+    <string id="MountainRescue">Mountain Rescue CZ</string>
 </strings>
