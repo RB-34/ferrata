@@ -1,0 +1,14 @@
+<strings>
+    <string id="AppName">Ferrata</string>
+    <string id="VsTitle">Vertikální rychlost</string>
+    <string id="VsLabel">Vert. rychlost</string>
+    <string id="VsUnit">m/min</string>
+    <string id="SegLabel">Úsek</string>
+    <string id="GradeLabel">Obtížnost</string>
+    <string id="FerMinLabel">Na ferratách</string>
+    <string id="TrMinLabel">Přesuny</string>
+    <string id="MinUnit">min</string>
+    <string id="HardLabel">Nejtěžší</string>
+    <string id="CountLabel">Ferraty</string>
+    <string id="Empty"> </string>
+</strings>

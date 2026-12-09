@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "monkeyc",
+      "request": "launch",
+      "name": "Run Ferrata (fēnix 8 43mm)",
+      "stopAtLaunch": false,
+      "device": "fenix843mm"
+    }
+  ]
+}
